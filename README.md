@@ -1,104 +1,43 @@
-# ADITYA-KUMAR-RAJAK
-TIC TAC TOE GAME BY ADITYA KUMAR RAJAK 
+# Tic Tac Toe
 
-<DOCTYPE html>
-<html lang="en">
-<head>
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tic Tac Toe GAME BY ADITYA KUMAR RAJAK</title>
-    <style>
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            font-family: Arial, sans-serif;
-        }
-        #board {
-            display: grid;
-            grid-template-columns: repeat(3, 100px);
-            grid-template-rows: repeat(3, 100px);
-            gap: 5px;
-        }
-        .cell {
-            width: 100px;
-            height: 100px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 24px;
-            cursor: pointer;
-            border: 1px solid #000;
-        }
-    </style>
-</head>
-<body>
-    
-    
-    <div id="board"></div>
-    <script>
-        const boardElement = document.getElementById('board');
-        let currentPlayer = 'X';
-        const board = ['', '', '', '', '', '', '', '', ''];
+A two-player Tic Tac Toe game in a single HTML file — no frameworks, no build step, no dependencies.
 
-        function createBoard() {
-            board.forEach((cell, index) => {
-                const cellElement = document.createElement('div');
-                cellElement.classList.add('cell');
-                cellElement.textContent = cell;
-                cellElement.addEventListener('click', () => handleCellClick(index));
-                boardElement.appendChild(cellElement);
-            });
-        }
+Two players take turns on the same screen. The game checks for a winner or a tie after every move, announces the result, and resets the board for the next round.
 
-        function handleCellClick(index) {
-            if (board[index] === '') {
-                board[index] = currentPlayer;
-                renderBoard();
-                if (checkWinner()) {
-                    setTimeout(() => alert(`${currentPlayer} wins!`), 10);
-                    resetGame();
-                } else if (board.every(cell => cell !== '')) {
-                    setTimeout(() => alert("It's a tie!"), 10);
-                    resetGame();
-                }
-                currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
-            }
-        }
+## Play
 
-        function renderBoard() {
-            const cells = document.querySelectorAll('.cell');
-            cells.forEach((cell, index) => {
-                cell.textContent = board[index];
-            });
-        }
+Open `index.html` in any browser, or serve it:
 
-        function checkWinner() {
-            const winningCombinations = [
-                [0, 1, 2],
-                [3, 4, 5],
-                [6, 7, 8],
-                [0, 3, 6],
-                [1, 4, 7],
-                [2, 5, 8],
-                [0, 4, 8],
-                [2, 4, 6]
-            ];
-            return winningCombinations.some(combination => {
-                return combination.every(index => board[index] === currentPlayer);
-            });
-        }
+```bash
+git clone https://github.com/Alex0775edu/ADITYA-KUMAR-RAJAK.git
+cd ADITYA-KUMAR-RAJAK
+python3 -m http.server 8000
+```
 
-        function resetGame() {
-            board.fill('');
-            renderBoard();
-            currentPlayer = 'X';
-        }
+Then open <http://localhost:8000>.
 
-        createBoard();
-    </script>
-    
-</body>
-</html>
+## How it works
+
+- A 3×3 grid is built from a `board` array of nine cells.
+- `handleCellClick` places the current player's mark, then calls `checkWinner`.
+- `checkWinner` tests the eight winning lines (three rows, three columns, two diagonals).
+- On a win or a full board the game shows the result and calls `resetGame`.
+
+## Tech stack
+
+HTML5, CSS3 (grid layout), vanilla JavaScript.
+
+## Files
+
+```
+index.html    # markup, styles and game logic
+```
+
+## Author
+
+**Aditya Kumar** — Computer Science student and founder of SkillSum Innovations.
+
+- GitHub: [@Alex0775edu](https://github.com/Alex0775edu)
+- LinkedIn: [aditya-kumar-cse](https://www.linkedin.com/in/aditya-kumar-cse/)
+- Email: aaditya0775@gmail.com
+- Website: [skillsum.in](https://skillsum.in)
